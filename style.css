@@ -1,0 +1,86 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    text-decoration:none;
+    scroll-behavior:smooth;
+    font-family: "Poppins", sans-serif;
+}
+:root{
+    --bg-color: #080808;
+    --second-bg-color: #101010;
+    --text-color:white;
+    --main-color:#e06af2;
+
+}
+html {
+    font: size 60%;
+    overflow-x: hidden;
+
+}
+body{
+    background-color: var(--bg-color);
+    color:var(--text-color)
+}
+.header{
+    position: fixed;
+    width:100%;
+    top: 0;
+    left:0;
+    padding:4rem 15%;
+    background-color: rgba(0,0,0,0.3);
+    backdrop-filter: blur(10px);
+    display:flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+}
+#menu-icon{
+    font-size: 3rem;
+    color: var(--main-color);
+    display: none;
+}
+.logo {
+    font-size: 2.4rem;
+    color: var(--text-color);
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.3s ease-in-out;
+    white-space: nowrap;
+}
+.logo:hover{
+    transform: scale(1.1);
+
+}
+.logo span {
+    background: linear-gradient(270deg, #e06af2 10%, #4b0f8f 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+.navbar {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    white-space: nowrap;
+}
+
+.navbar a:hover {
+    color: var(--main-color);
+    border-bottom: 3px solid var(--main-color);
+}
+.gradient-btn {
+    font-size: 1rem;
+    padding: 0.6rem 1rem;
+    border-radius: 3rem;
+    background: linear-gradient(270deg, #e06af2 10%, #4b0f8f 100%);
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.3s ease-in-out;
+    color: white;
+    border: none;
+    white-space: nowrap;
+}
+.gradient-btn:hover{
+    transform: scale(1.05);
+}
