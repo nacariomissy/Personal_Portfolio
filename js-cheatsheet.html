@@ -1,45 +1,304 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
-  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JS Cheat Sheet | Missy Nacario</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@500;700&display=swap%22 rel="stylesheet">
+<link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="header">
-  <a href="index.html" class="logo">Missy Nacario</a>
-  <nav class="navbar">
-    <a href="index.html" class="active">Home</a>
-    <a href="resume.html">Resume</a>
-    <a href="hobby.html">Hobby</a>
-    <a href="js-cheatsheet.html">JS Cheat Sheet</a>
-    
-  </nav>
+<header class="header">
+<a href="index.html" class="logo">Missy Nacario</a>
+<nav class="navbar">
+<a href="index.html">Home</a>
+<a href="resume.html">Resume</a>
+<a href="hobby.html">Hobby</a>
+<a href="js-cheatsheet.html" class="active">JS Cheat Sheet</a>
+</nav>
 </header>
-
-
-
-<main>
-  <section class="page-title">
-    <h1>JavaScript Cheat Sheet</h1>
-    <p><!-- one-line intro --></p>
-  </section>
-
-  <!-- Optional: a search box that filters entries (your JS feature) -->
-  <input type="search" id="search" placeholder="Search..." aria-label="Search cheat sheet">
-
-  <section class="cheat-grid">
-    <!-- Repeat this card 15+ times -->
-    <article class="cheat-card">
-      <h3><!-- topic, e.g. Variables --></h3>
-      <p><!-- what it does --></p>
-      <pre><code><!-- short example --></code></pre>
-    </article>
-  </section>
+ 
+  <main>
+<!-- Intro -->
+<section class="page-title">
+<p class="hero-intro">♡ Study notes</p>
+<h1>JavaScript <span>Notebook</span></h1>
+<p>My JavaScript notes in one place. Pick a topic from the menu, or flip through them with Previous and Next.</p>
+</section>
+ 
+    <div class="notebook">
+<!-- Side menu: one button per topic, in the same order as the pages -->
+<aside class="nb-menu">
+<p class="nb-group">Basics</p>
+<button class="nb-link active" type="button">Variables</button>
+<button class="nb-link" type="button">Data Types</button>
+<button class="nb-link" type="button">Strings</button>
+<button class="nb-link" type="button">Math Operators</button>
+<p class="nb-group">Decisions</p>
+<button class="nb-link" type="button">Comparison</button>
+<button class="nb-link" type="button">Logical Operators</button>
+<button class="nb-link" type="button">If / Else</button>
+<button class="nb-link" type="button">Switch</button>
+<p class="nb-group">Storing Data</p>
+<button class="nb-link" type="button">Arrays</button>
+<button class="nb-link" type="button">Objects</button>
+<p class="nb-group">Loops</p>
+<button class="nb-link" type="button">For Loop</button>
+<button class="nb-link" type="button">While Loop</button>
+<button class="nb-link" type="button">Loop Through an Array</button>
+<p class="nb-group">Functions</p>
+<button class="nb-link" type="button">Functions</button>
+<button class="nb-link" type="button">Arrow Functions</button>
+<p class="nb-group">The Page (DOM)</p>
+<button class="nb-link" type="button">Select Elements</button>
+<button class="nb-link" type="button">Change the Page</button>
+<button class="nb-link" type="button">Events</button>
+<button class="nb-link" type="button">Timers</button>
+<button class="nb-link" type="button">Console Log</button>
+</aside>
+ 
+      <!-- The open page of the notebook -->
+<section class="nb-content">
+<!-- Only the page with the "active" class is shown (script.js switches it).
+             To add a topic, add a button to the menu AND an <article> here, in the same order. -->
+ 
+        <article class="nb-page active">
+<p class="nb-label">01 · Basics</p>
+<h2>Variables</h2>
+<p>Store a value. Use <code>let</code> if it will change, <code>const</code> if it won't.</p>
+<pre><code>let city = "Taipei";
+const country = "Taiwan";
+city = "Tainan";   // OK, let can change</code></pre>
+</article>
+ 
+        <article class="nb-page">
+<p class="nb-label">02 · Basics</p>
+<h2>Data Types</h2>
+<p>The main kinds of values: text, numbers, true/false, and empty.</p>
+<pre><code>let name = "Missy";    // string
+let trips = 23;        // number
+let isHappy = true;    // boolean
+let nextTrip = null;   // nothing yet</code></pre>
+</article>
+ 
+        <article class="nb-page">
+<p class="nb-label">03 · Basics</p>
+<h2>Strings</h2>
+<p>Text in quotes. Backticks let you put variables inside with <code>${ }</code>.</p>
+<pre><code>let place = "Banff";
+let message = `I visited ${place}!`;
+console.log(message.length);  // 16</code></pre>
+</article>
+ 
+        <article class="nb-page">
+<p class="nb-label">04 · Basics</p>
+<h2>Math Operators</h2>
+<p>Add, subtract, multiply, divide, and get the remainder.</p>
+<pre><code>let total = 10 + 5;   // 15
+let half = 10 / 2;    // 5
+let left = 10 % 3;    // 1 (remainder)
+total++;              // add 1 → 16</code></pre>
+</article>
+ 
+        <article class="nb-page">
+<p class="nb-label">05 · Decisions</p>
+<h2>Comparison</h2>
+<p>Compare two values. The answer is <code>true</code> or <code>false</code>.</p>
+<pre><code>5 === 5     // true  (equal)
+5 !== 3     // true  (not equal)
+7 > 10      // false
+age >= 18   // greater or equal</code></pre>
+</article>
+ 
+        <article class="nb-page">
+<p class="nb-label">06 · Decisions</p>
+<h2>Logical Operators</h2>
+<p>Combine conditions: AND <code>&amp;&amp;</code>, OR <code>||</code>, NOT <code>!</code>.</p>
+<pre><code>let sunny = true;
+let weekend = false;
+sunny &amp;&amp; weekend   // false (both needed)
+sunny || weekend   // true  (one is enough)
+!sunny             // false</code></pre>
+</article>
+ 
+        <article class="nb-page">
+<p class="nb-label">07 · Decisions</p>
+<h2>If / Else</h2>
+<p>Run different code depending on a condition.</p>
+<pre><code>let temp = -15;
+ 
+if (temp &lt; 0) {
+  console.log("Wear a jacket!");
+} else {
+  console.log("Enjoy the sun!");
+}</code></pre>
+</article>
+ 
+        <article class="nb-page">
+<p class="nb-label">08 · Decisions</p>
+<h2>Switch</h2>
+<p>Pick one option out of many, based on a value.</p>
+<pre><code>switch (country) {
+  case "Taiwan":
+    console.log("Ni hao!");
+    break;
+  case "Canada":
+    console.log("Hello!");
+    break;
+  default:
+    console.log("Hi!");
+}</code></pre>
+</article>
+ 
+        <article class="nb-page">
+<p class="nb-label">09 · Storing Data</p>
+<h2>Arrays</h2>
+<p>A list of values. Counting starts at 0.</p>
+<pre><code>let places = ["Taipei", "Macau", "Banff"];
+places[0]        // "Taipei"
+places.length    // 3
+places.push("Cebu");  // add to the end</code></pre>
+</article>
+ 
+        <article class="nb-page">
+<p class="nb-label">10 · Storing Data</p>
+<h2>Objects</h2>
+<p>Group related information using names (keys) and values.</p>
+<pre><code>let trip = {
+  place: "Lake Louise",
+  country: "Canada",
+  favourite: true
+};
+trip.place   // "Lake Louise"</code></pre>
+</article>
+ 
+        <article class="nb-page">
+<p class="nb-label">11 · Loops</p>
+<h2>For Loop</h2>
+<p>Repeat code a set number of times.</p>
+<pre><code>for (let i = 1; i &lt;= 3; i++) {
+  console.log("Trip " + i);
+}
+// Trip 1, Trip 2, Trip 3</code></pre>
+</article>
+ 
+        <article class="nb-page">
+<p class="nb-label">12 · Loops</p>
+<h2>While Loop</h2>
+<p>Repeat code as long as a condition is true.</p>
+<pre><code>let count = 3;
+ 
+while (count > 0) {
+  console.log(count);
+  count--;
+}
+// 3, 2, 1</code></pre>
+</article>
+ 
+        <article class="nb-page">
+<p class="nb-label">13 · Loops</p>
+<h2>Loop Through an Array</h2>
+<p>Do something with every item in a list.</p>
+<pre><code>let places = ["Taipei", "Macau", "Banff"];
+ 
+for (const place of places) {
+  console.log(place);
+}</code></pre>
+</article>
+ 
+        <article class="nb-page">
+<p class="nb-label">14 · Functions</p>
+<h2>Functions</h2>
+<p>A reusable block of code. Give it inputs, get a result back.</p>
+<pre><code>function greet(name) {
+  return "Hello, " + name + "!";
+}
+ 
+greet("Missy");  // "Hello, Missy!"</code></pre>
+</article>
+ 
+        <article class="nb-page">
+<p class="nb-label">15 · Functions</p>
+<h2>Arrow Functions</h2>
+<p>A shorter way to write a function.</p>
+<pre><code>const double = (num) => num * 2;
+ 
+double(4);  // 8</code></pre>
+</article>
+ 
+        <article class="nb-page">
+<p class="nb-label">16 · The Page (DOM)</p>
+<h2>Select Elements</h2>
+<p>Find HTML elements on the page so JavaScript can change them.</p>
+<pre><code>// one element by its id
+const title = document.getElementById("title");
+ 
+// the first match of a CSS selector
+const card = document.querySelector(".card");
+ 
+// all matches
+const cards = document.querySelectorAll(".card");</code></pre>
+</article>
+ 
+        <article class="nb-page">
+<p class="nb-label">17 · The Page (DOM)</p>
+<h2>Change the Page</h2>
+<p>Change an element's text, style, or classes.</p>
+<pre><code>title.textContent = "My Trips";
+title.style.color = "brown";
+card.classList.add("active");
+card.classList.toggle("flipped");</code></pre>
+</article>
+ 
+        <article class="nb-page">
+<p class="nb-label">18 · The Page (DOM)</p>
+<h2>Events</h2>
+<p>Run code when something happens, like a click.</p>
+<pre><code>const button = document.querySelector("button");
+ 
+button.addEventListener("click", function () {
+  alert("You clicked me!");
+});</code></pre>
+</article>
+ 
+        <article class="nb-page">
+<p class="nb-label">19 · The Page (DOM)</p>
+<h2>Timers</h2>
+<p>Run code after a delay, or again and again.</p>
+<pre><code>// once, after 2 seconds
+setTimeout(function () {
+  console.log("2 seconds later");
+}, 2000);
+ 
+// every 1 second
+setInterval(showClock, 1000);</code></pre>
+</article>
+ 
+        <article class="nb-page">
+<p class="nb-label">20 · The Page (DOM)</p>
+<h2>Console Log</h2>
+<p>Print values in the browser's console (F12) to check your code.</p>
+<pre><code>console.log("Hello!");
+console.log(places);
+console.log(typeof 23);  // "number"</code></pre>
+</article>
+ 
+        <!-- Previous / Next and the topic counter -->
+<div class="nb-nav">
+<button class="btn btn-outline" id="nb-prev" type="button">‹ Previous</button>
+<span id="nb-count">Topic 1 of 20</span>
+<button class="btn" id="nb-next" type="button">Next ›</button>
+</div>
+</section>
+</div>
 </main>
-
-<footer>
-  <!-- contact info and social links -->
+ 
+  <footer>
+<p>© 2026 Missy Nacario</p>
 </footer>
-<script src="script.js"></script>
+ 
+  <script src="script.js"></script>
+</body>
+</html>

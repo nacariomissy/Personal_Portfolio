@@ -72,3 +72,48 @@ if (typingText) {
  
   typeLoop();
 }
+// ---------- 3. Notebook (JS Cheat Sheet page) ----------
+ 
+const menuLinks = document.querySelectorAll(".nb-link");
+const notebookPages = document.querySelectorAll(".nb-page");
+ 
+if (notebookPages.length > 0) {
+  const prevButton = document.getElementById("nb-prev");
+  const nextButton = document.getElementById("nb-next");
+  const counter = document.getElementById("nb-count");
+  let current = 0;   // number of the open topic (the first one is 0)
+ 
+  // Show topic number "index" and hide all the others
+  function showTopic(index) {
+    current = index;
+ 
+    for (let i = 0; i < notebookPages.length; i++) {
+      // toggle(name, true) adds the class, toggle(name, false) removes it
+      notebookPages[i].classList.toggle("active", i === current);
+      menuLinks[i].classList.toggle("active", i === current);
+    }
+ 
+    counter.textContent = "Topic " + (current + 1) + " of " + notebookPages.length;
+ 
+    // No "Previous" on the first topic, no "Next" on the last one
+    prevButton.disabled = (current === 0);
+    nextButton.disabled = (current === notebookPages.length - 1);
+  }
+ 
+  // Clicking a menu button opens its topic
+  for (let i = 0; i < menuLinks.length; i++) {
+    menuLinks[i].addEventListener("click", function () {
+      showTopic(i);
+    });
+  }
+ 
+  prevButton.addEventListener("click", function () {
+    showTopic(current - 1);
+  });
+ 
+  nextButton.addEventListener("click", function () {
+    showTopic(current + 1);
+  });
+ 
+  showTopic(0);   // start on the first topic
+}  
