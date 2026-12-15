@@ -251,7 +251,7 @@ a {
   border-bottom: 2px solid var(--accent-soft);
 }
  
-/* Education table */
+/* Tables (the wishlist on the Hobby page) */
 table {
   width: 100%;
   border-collapse: collapse;
@@ -417,32 +417,25 @@ tbody tr:hover {
   font-size: 0.85rem;
   font-weight: 700;
   border-radius: 999px;
+  overflow: hidden;               /* hide the % text while the bar is tiny */
+  white-space: nowrap;
+ 
+  /* Bars start empty. script.js fills them when you scroll to them. */
+  width: 0;
+  transition: width 1.5s ease;   /* how long the filling takes */
 }
  
-.skills.html {
-  width: 85%;
-  background: var(--accent);
-}
- 
-.skills.css {
-  width: 80%;
-  background: #967858;
-}
- 
-.skills.java {
-  width: 70%;
-  background: var(--accent);
-}
- 
-.skills.sql {
-  width: 85%;
-  background: #967858;
-}
- 
+/* Colours only (the width now comes from script.js) */
+.skills.html,
+.skills.java,
 .skills.cpp,
 .skills.c {
-  width: 70%;
   background: var(--accent);
+}
+ 
+.skills.css,
+.skills.sql {
+  background: #967858;
 }
  
 /* Experience */
@@ -492,6 +485,19 @@ tbody tr:hover {
   padding: 0.55rem 0.9rem;
   background: var(--accent-soft);
   border-radius: 999px;
+}
+ 
+/* Typing effect on the Home page */
+#typing {
+  border-right: 3px solid var(--accent);   /* the blinking cursor */
+  padding-right: 4px;
+  animation: blink 0.8s step-end infinite;
+}
+ 
+@keyframes blink {
+  50% {
+    border-color: transparent;              /* cursor disappears half the time */
+  }
 }
  
 /* Footer */

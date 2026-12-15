@@ -1,41 +1,664 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
-  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Travel | Missy Nacario</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@500;700&display=swap%22 rel="stylesheet">
+<link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="travel.css">
 </head>
 <body>
-  <header class="header">
-  <a href="index.html" class="logo">Missy Nacario</a>
-  <nav class="navbar">
-    <a href="index.html" class="active">Home</a>
-    <a href="resume.html">Resume</a>
-    <a href="hobby.html">Hobby</a>
-    <a href="js-cheatsheet.html">JS Cheat Sheet</a>
-    
-  </nav>
+<header class="header">
+<a href="index.html" class="logo">Missy Nacario</a>
+<nav class="navbar">
+<a href="index.html">Home</a>
+<a href="resume.html">Resume</a>
+<a href="hobby.html" class="active">Hobby</a>
+<a href="js-cheatsheet.html">JS Cheat Sheet</a>
+</nav>
 </header>
-<main>
-  <section class="page-title">
-    <h1><!-- your hobby --></h1>
-    <p><!-- short intro --></p>
-  </section>
-
-  <section class="card-section">
-    <h2>About this hobby</h2>
-    <!-- paragraph + image -->
-  </section>
-
-  <section class="card-section">
-    <h2><!-- a list or table, e.g. favourites, gear, or schedule --></h2>
-  </section>
-
-  <!-- Credit any outside sources or images here -->
+ 
+  <main>
+<!-- Intro -->
+<section class="page-title">
+<p class="hero-intro">♡ My hobby</p>
+<h1>Travel <span>Diary</span></h1>
+<p>
+        Travelling is how I recharge. These are some of my favourite places
+        and the pictures I took there. Tap a photo to flip it and read about the trip.
+</p>
+</section>
+ 
+    <!-- Photo row -->
+<section class="card-section">
+<div class="album-head">
+<h2>My Trips</h2>
+<div class="album-arrows">
+<button class="arrow-btn" id="album-prev" type="button" aria-label="Previous photo">
+<i class="bx bx-chevron-left"></i>
+</button>
+<button class="arrow-btn" id="album-next" type="button" aria-label="Next photo">
+<i class="bx bx-chevron-right"></i>
+</button>
+</div>
+</div>
+ 
+      <!-- Filter buttons: data-filter must match data-country on the photos -->
+<div class="filter-bar">
+<button class="filter-btn active" type="button" data-filter="all">All</button>
+<button class="filter-btn" type="button" data-filter="taiwan">Taiwan</button>
+<button class="filter-btn" type="button" data-filter="macau">Macau</button>
+<button class="filter-btn" type="button" data-filter="hongkong">Hong Kong</button>
+<button class="filter-btn" type="button" data-filter="canada">Canada</button>
+<button class="filter-btn" type="button" data-filter="philippines">Philippines</button>
+</div>
+ 
+      <!-- Each <li> is one trip: the photo card + its enlarge button.
+           To add a trip, copy one whole <li> and change the photo, names and text. -->
+<ul class="album" id="album">
+<!-- Hehuanshan -->
+<li class="photo-slot" data-country="taiwan">
+<button class="photo-card" type="button" data-photo="images/travels/travel1-Hehuanshan-Taiwan.jpg">
+<span class="photo-face photo-front">
+<span class="photo-frame"><i class="bx bx-image-alt"></i></span>
+<span class="photo-caption">Hehuanshan</span>
+<span class="photo-meta">Nantou &amp; Hualien, Taiwan</span>
+</span>
+<span class="photo-face photo-back">
+<span class="back-label">About this place</span>
+<span class="back-title">Hehuanshan</span>
+<span class="back-text">A high mountain area in Taroko National Park, with one of the highest roads in Taiwan. Known for sunrises above the clouds.</span>
+<span class="back-facts">
+<span><b>Where</b> Nantou &amp; Hualien</span>
+<span><b>Country</b> Taiwan</span>
+</span>
+<span class="flip-hint">tap to flip back ↺</span>
+</span>
+</button>
+<!-- Enlarge button: shows up once the photo is added -->
+<button class="enlarge-btn" type="button" aria-label="View photo larger">
+<i class="bx bx-expand-alt"></i>
+</button>
+</li>
+ 
+        <!-- Qingtiangang Grassland -->
+<li class="photo-slot" data-country="taiwan">
+<button class="photo-card" type="button" data-photo="images/travels/trave2-QingtiangangGrassland-Taiwan.jpg">
+<span class="photo-face photo-front">
+<span class="photo-frame"><i class="bx bx-image-alt"></i></span>
+<span class="photo-caption">Qingtiangang Grassland</span>
+<span class="photo-meta">Yangmingshan, Taipei, Taiwan</span>
+</span>
+<span class="photo-face photo-back">
+<span class="back-label">About this place</span>
+<span class="back-title">Qingtiangang Grassland</span>
+<span class="back-text">Wide green fields in Yangmingshan National Park where water buffalo graze freely.</span>
+<span class="back-facts">
+<span><b>Where</b> Yangmingshan, Taipei</span>
+<span><b>Country</b> Taiwan</span>
+</span>
+<span class="flip-hint">tap to flip back ↺</span>
+</span>
+</button>
+<button class="enlarge-btn" type="button" aria-label="View photo larger">
+<i class="bx bx-expand-alt"></i>
+</button>
+</li>
+ 
+        <!-- Chiang Kai-shek Memorial Hall -->
+<li class="photo-slot" data-country="taiwan">
+<button class="photo-card" type="button" data-photo="images/travels/travel2-ChiangKaishek-Taiwan.jpg">
+<span class="photo-face photo-front">
+<span class="photo-frame"><i class="bx bx-image-alt"></i></span>
+<span class="photo-caption">Chiang Kai-shek Memorial Hall</span>
+<span class="photo-meta">Taipei, Taiwan</span>
+</span>
+<span class="photo-face photo-back">
+<span class="back-label">About this place</span>
+<span class="back-title">Chiang Kai-shek Memorial Hall</span>
+<span class="back-text">A famous landmark in Taipei with a huge statue hall and a changing of the guard ceremony.</span>
+<span class="back-facts">
+<span><b>Where</b> Taipei</span>
+<span><b>Country</b> Taiwan</span>
+</span>
+<span class="flip-hint">tap to flip back ↺</span>
+</span>
+</button>
+<button class="enlarge-btn" type="button" aria-label="View photo larger">
+<i class="bx bx-expand-alt"></i>
+</button>
+</li>
+ 
+        <!-- Taipei 101 -->
+<li class="photo-slot" data-country="taiwan">
+<button class="photo-card" type="button" data-photo="images/travels/travel4-Taipei101-Taiwan.jpg">
+<span class="photo-face photo-front">
+<span class="photo-frame"><i class="bx bx-image-alt"></i></span>
+<span class="photo-caption">Taipei 101</span>
+<span class="photo-meta">Taipei, Taiwan</span>
+</span>
+<span class="photo-face photo-back">
+<span class="back-label">About this place</span>
+<span class="back-title">Taipei 101</span>
+<span class="back-text">The tallest building in Taiwan, and once the tallest in the world. It lights up beautifully at night.</span>
+<span class="back-facts">
+<span><b>Where</b> Taipei</span>
+<span><b>Country</b> Taiwan</span>
+</span>
+<span class="flip-hint">tap to flip back ↺</span>
+</span>
+</button>
+<button class="enlarge-btn" type="button" aria-label="View photo larger">
+<i class="bx bx-expand-alt"></i>
+</button>
+</li>
+ 
+        <!-- Erliao -->
+<li class="photo-slot" data-country="taiwan">
+<button class="photo-card" type="button" data-photo="images/travels/travel5-Erliao-Taiwan.jpg">
+<span class="photo-face photo-front">
+<span class="photo-frame"><i class="bx bx-image-alt"></i></span>
+<span class="photo-caption">Erliao</span>
+<span class="photo-meta">Tainan, Taiwan</span>
+</span>
+<span class="photo-face photo-back">
+<span class="back-label">About this place</span>
+<span class="back-title">Erliao</span>
+<span class="back-text">A hilltop in Tainan known for its sunrise over a sea of clouds and rocky hills.</span>
+<span class="back-facts">
+<span><b>Where</b> Tainan</span>
+<span><b>Country</b> Taiwan</span>
+</span>
+<span class="flip-hint">tap to flip back ↺</span>
+</span>
+</button>
+<button class="enlarge-btn" type="button" aria-label="View photo larger">
+<i class="bx bx-expand-alt"></i>
+</button>
+</li>
+ 
+        <!-- Ximending -->
+<li class="photo-slot" data-country="taiwan">
+<button class="photo-card" type="button" data-photo="images/travels/travel6-Ximending-Taiwan.jpg">
+<span class="photo-face photo-front">
+<span class="photo-frame"><i class="bx bx-image-alt"></i></span>
+<span class="photo-caption">Ximending</span>
+<span class="photo-meta">Taipei, Taiwan</span>
+</span>
+<span class="photo-face photo-back">
+<span class="back-label">About this place</span>
+<span class="back-title">Ximending</span>
+<span class="back-text">A busy walking street for shopping and street food, with its famous rainbow crosswalk.</span>
+<span class="back-facts">
+<span><b>Where</b> Taipei</span>
+<span><b>Country</b> Taiwan</span>
+</span>
+<span class="flip-hint">tap to flip back ↺</span>
+</span>
+</button>
+<button class="enlarge-btn" type="button" aria-label="View photo larger">
+<i class="bx bx-expand-alt"></i>
+</button>
+</li>
+ 
+        <!-- Shifen -->
+<li class="photo-slot" data-country="taiwan">
+<button class="photo-card" type="button" data-photo="images/travels/travel7-Shifen-Taiwan.jpg">
+<span class="photo-face photo-front">
+<span class="photo-frame"><i class="bx bx-image-alt"></i></span>
+<span class="photo-caption">Shifen</span>
+<span class="photo-meta">New Taipei, Taiwan</span>
+</span>
+<span class="photo-face photo-back">
+<span class="back-label">About this place</span>
+<span class="back-title">Shifen</span>
+<span class="back-text">An old street by the railway tracks where visitors write wishes on sky lanterns and release them.</span>
+<span class="back-facts">
+<span><b>Where</b> New Taipei</span>
+<span><b>Country</b> Taiwan</span>
+</span>
+<span class="flip-hint">tap to flip back ↺</span>
+</span>
+</button>
+<button class="enlarge-btn" type="button" aria-label="View photo larger">
+<i class="bx bx-expand-alt"></i>
+</button>
+</li>
+ 
+        <!-- Jiufen -->
+<li class="photo-slot" data-country="taiwan">
+<button class="photo-card" type="button" data-photo="images/travels/travel8-Jiufen-Taiwan.jpg">
+<span class="photo-face photo-front">
+<span class="photo-frame"><i class="bx bx-image-alt"></i></span>
+<span class="photo-caption">Jiufen</span>
+<span class="photo-meta">New Taipei, Taiwan</span>
+</span>
+<span class="photo-face photo-back">
+<span class="back-label">About this place</span>
+<span class="back-title">Jiufen</span>
+<span class="back-text">A mountain town of narrow old streets, teahouses and red lanterns.</span>
+<span class="back-facts">
+<span><b>Where</b> New Taipei</span>
+<span><b>Country</b> Taiwan</span>
+</span>
+<span class="flip-hint">tap to flip back ↺</span>
+</span>
+</button>
+<button class="enlarge-btn" type="button" aria-label="View photo larger">
+<i class="bx bx-expand-alt"></i>
+</button>
+</li>
+ 
+        <!-- The Londoner -->
+<li class="photo-slot" data-country="macau">
+<button class="photo-card" type="button" data-photo="images/travels/travel9-TheLondoner-Macau.jpg">
+<span class="photo-face photo-front">
+<span class="photo-frame"><i class="bx bx-image-alt"></i></span>
+<span class="photo-caption">The Londoner</span>
+<span class="photo-meta">Cotai, Macau</span>
+</span>
+<span class="photo-face photo-back">
+<span class="back-label">About this place</span>
+<span class="back-title">The Londoner</span>
+<span class="back-text">A London-themed resort with its own Big Ben clock tower.</span>
+<span class="back-facts">
+<span><b>Where</b> Cotai</span>
+<span><b>Country</b> Macau</span>
+</span>
+<span class="flip-hint">tap to flip back ↺</span>
+</span>
+</button>
+<button class="enlarge-btn" type="button" aria-label="View photo larger">
+<i class="bx bx-expand-alt"></i>
+</button>
+</li>
+ 
+        <!-- Fisherman's Wharf -->
+<li class="photo-slot" data-country="macau">
+<button class="photo-card" type="button" data-photo="images/travels/travel10-TheFishermanWharf-Macau.jpg">
+<span class="photo-face photo-front">
+<span class="photo-frame"><i class="bx bx-image-alt"></i></span>
+<span class="photo-caption">Fisherman's Wharf</span>
+<span class="photo-meta">Macau Peninsula, Macau</span>
+</span>
+<span class="photo-face photo-back">
+<span class="back-label">About this place</span>
+<span class="back-title">Fisherman's Wharf</span>
+<span class="back-text">A waterfront area full of European-style buildings and grand columns.</span>
+<span class="back-facts">
+<span><b>Where</b> Macau Peninsula</span>
+<span><b>Country</b> Macau</span>
+</span>
+<span class="flip-hint">tap to flip back ↺</span>
+</span>
+</button>
+<button class="enlarge-btn" type="button" aria-label="View photo larger">
+<i class="bx bx-expand-alt"></i>
+</button>
+</li>
+ 
+        <!-- Grand Lisboa -->
+<li class="photo-slot" data-country="macau">
+<button class="photo-card" type="button" data-photo="images/travels/travel11-GrandLisboa-Mcau.jpg">
+<span class="photo-face photo-front">
+<span class="photo-frame"><i class="bx bx-image-alt"></i></span>
+<span class="photo-caption">Grand Lisboa</span>
+<span class="photo-meta">Macau Peninsula, Macau</span>
+</span>
+<span class="photo-face photo-back">
+<span class="back-label">About this place</span>
+<span class="back-title">Grand Lisboa</span>
+<span class="back-text">Macau's most famous skyscraper, shaped like a golden lotus flower.</span>
+<span class="back-facts">
+<span><b>Where</b> Macau Peninsula</span>
+<span><b>Country</b> Macau</span>
+</span>
+<span class="flip-hint">tap to flip back ↺</span>
+</span>
+</button>
+<button class="enlarge-btn" type="button" aria-label="View photo larger">
+<i class="bx bx-expand-alt"></i>
+</button>
+</li>
+ 
+        <!-- Ruins of St. Paul's -->
+<li class="photo-slot" data-country="macau">
+<button class="photo-card" type="button" data-photo="images/travels/travel12-RuinsofStPaul-Macau.jpg">
+<span class="photo-face photo-front">
+<span class="photo-frame"><i class="bx bx-image-alt"></i></span>
+<span class="photo-caption">Ruins of St. Paul's</span>
+<span class="photo-meta">Macau Peninsula, Macau</span>
+</span>
+<span class="photo-face photo-back">
+<span class="back-label">About this place</span>
+<span class="back-title">Ruins of St. Paul's</span>
+<span class="back-text">The stone front of a 17th-century church, and the best-known landmark in Macau.</span>
+<span class="back-facts">
+<span><b>Where</b> Macau Peninsula</span>
+<span><b>Country</b> Macau</span>
+</span>
+<span class="flip-hint">tap to flip back ↺</span>
+</span>
+</button>
+<button class="enlarge-btn" type="button" aria-label="View photo larger">
+<i class="bx bx-expand-alt"></i>
+</button>
+</li>
+ 
+        <!-- Hong Kong Disneyland -->
+<li class="photo-slot" data-country="hongkong">
+<button class="photo-card" type="button" data-photo="images/travels/travel13-Disneyland-Hongkong.jpg">
+<span class="photo-face photo-front">
+<span class="photo-frame"><i class="bx bx-image-alt"></i></span>
+<span class="photo-caption">Hong Kong Disneyland</span>
+<span class="photo-meta">Lantau Island, Hong Kong</span>
+</span>
+<span class="photo-face photo-back">
+<span class="back-label">About this place</span>
+<span class="back-title">Hong Kong Disneyland</span>
+<span class="back-text">The Disney theme park in Hong Kong, magical at night with its lights.</span>
+<span class="back-facts">
+<span><b>Where</b> Lantau Island</span>
+<span><b>Country</b> Hong Kong</span>
+</span>
+<span class="flip-hint">tap to flip back ↺</span>
+</span>
+</button>
+<button class="enlarge-btn" type="button" aria-label="View photo larger">
+<i class="bx bx-expand-alt"></i>
+</button>
+</li>
+ 
+        <!-- Hong Kong Cultural Centre -->
+<li class="photo-slot" data-country="hongkong">
+<button class="photo-card" type="button" data-photo="images/travels/travel14-HongKongCulturalCentre-Hongkong.jpg">
+<span class="photo-face photo-front">
+<span class="photo-frame"><i class="bx bx-image-alt"></i></span>
+<span class="photo-caption">Hong Kong Cultural Centre</span>
+<span class="photo-meta">Tsim Sha Tsui, Hong Kong</span>
+</span>
+<span class="photo-face photo-back">
+<span class="back-label">About this place</span>
+<span class="back-title">Hong Kong Cultural Centre</span>
+<span class="back-text">An arts centre on the harbour with sweeping curved walls.</span>
+<span class="back-facts">
+<span><b>Where</b> Tsim Sha Tsui</span>
+<span><b>Country</b> Hong Kong</span>
+</span>
+<span class="flip-hint">tap to flip back ↺</span>
+</span>
+</button>
+<button class="enlarge-btn" type="button" aria-label="View photo larger">
+<i class="bx bx-expand-alt"></i>
+</button>
+</li>
+ 
+        <!-- Avenue of Stars -->
+<li class="photo-slot" data-country="hongkong">
+<button class="photo-card" type="button" data-photo="images/travels/travel14-AvenueofStars-Hongkong.jpg">
+<span class="photo-face photo-front">
+<span class="photo-frame"><i class="bx bx-image-alt"></i></span>
+<span class="photo-caption">Avenue of Stars</span>
+<span class="photo-meta">Tsim Sha Tsui, Hong Kong</span>
+</span>
+<span class="photo-face photo-back">
+<span class="back-label">About this place</span>
+<span class="back-title">Avenue of Stars</span>
+<span class="back-text">A waterfront promenade with a wide view across Victoria Harbour.</span>
+<span class="back-facts">
+<span><b>Where</b> Tsim Sha Tsui</span>
+<span><b>Country</b> Hong Kong</span>
+</span>
+<span class="flip-hint">tap to flip back ↺</span>
+</span>
+</button>
+<button class="enlarge-btn" type="button" aria-label="View photo larger">
+<i class="bx bx-expand-alt"></i>
+</button>
+</li>
+ 
+        <!-- Victoria Peak -->
+<li class="photo-slot" data-country="hongkong">
+<button class="photo-card" type="button" data-photo="images/travels/travel15-VicrtoriaPeak-Hongkong.jpg">
+<span class="photo-face photo-front">
+<span class="photo-frame"><i class="bx bx-image-alt"></i></span>
+<span class="photo-caption">Victoria Peak</span>
+<span class="photo-meta">Hong Kong Island, Hong Kong</span>
+</span>
+<span class="photo-face photo-back">
+<span class="back-label">About this place</span>
+<span class="back-title">Victoria Peak</span>
+<span class="back-text">The highest point on Hong Kong Island, with a view over the whole city skyline.</span>
+<span class="back-facts">
+<span><b>Where</b> Hong Kong Island</span>
+<span><b>Country</b> Hong Kong</span>
+</span>
+<span class="flip-hint">tap to flip back ↺</span>
+</span>
+</button>
+<button class="enlarge-btn" type="button" aria-label="View photo larger">
+<i class="bx bx-expand-alt"></i>
+</button>
+</li>
+ 
+        <!-- Mistaya Canyon -->
+<li class="photo-slot" data-country="canada">
+<button class="photo-card" type="button" data-photo="images/travels/travel16-MistayaCanyon-Canada.jpg">
+<span class="photo-face photo-front">
+<span class="photo-frame"><i class="bx bx-image-alt"></i></span>
+<span class="photo-caption">Mistaya Canyon</span>
+<span class="photo-meta">Banff National Park, Alberta, Canada</span>
+</span>
+<span class="photo-face photo-back">
+<span class="back-label">About this place</span>
+<span class="back-title">Mistaya Canyon</span>
+<span class="back-text">A narrow canyon carved by a rushing river along the Icefields Parkway.</span>
+<span class="back-facts">
+<span><b>Where</b> Banff National Park, Alberta</span>
+<span><b>Country</b> Canada</span>
+</span>
+<span class="flip-hint">tap to flip back ↺</span>
+</span>
+</button>
+<button class="enlarge-btn" type="button" aria-label="View photo larger">
+<i class="bx bx-expand-alt"></i>
+</button>
+</li>
+ 
+        <!-- Athabasca Glacier -->
+<li class="photo-slot" data-country="canada">
+<button class="photo-card" type="button" data-photo="images/travels/travel17-AthabascaGlacier-Canada.jpg">
+<span class="photo-face photo-front">
+<span class="photo-frame"><i class="bx bx-image-alt"></i></span>
+<span class="photo-caption">Athabasca Glacier</span>
+<span class="photo-meta">Jasper National Park, Alberta, Canada</span>
+</span>
+<span class="photo-face photo-back">
+<span class="back-label">About this place</span>
+<span class="back-title">Athabasca Glacier</span>
+<span class="back-text">A huge glacier of the Columbia Icefield that you can walk on.</span>
+<span class="back-facts">
+<span><b>Where</b> Jasper National Park, Alberta</span>
+<span><b>Country</b> Canada</span>
+</span>
+<span class="flip-hint">tap to flip back ↺</span>
+</span>
+</button>
+<button class="enlarge-btn" type="button" aria-label="View photo larger">
+<i class="bx bx-expand-alt"></i>
+</button>
+</li>
+ 
+        <!-- Columbia Icefield Skywalk -->
+<li class="photo-slot" data-country="canada">
+<button class="photo-card" type="button" data-photo="images/travels/travel18-ColumbiaIcefielSkywalk-Canada.jpg">
+<span class="photo-face photo-front">
+<span class="photo-frame"><i class="bx bx-image-alt"></i></span>
+<span class="photo-caption">Columbia Icefield Skywalk</span>
+<span class="photo-meta">Jasper National Park, Alberta, Canada</span>
+</span>
+<span class="photo-face photo-back">
+<span class="back-label">About this place</span>
+<span class="back-title">Columbia Icefield Skywalk</span>
+<span class="back-text">A glass-floored walkway hanging high above the Sunwapta Valley.</span>
+<span class="back-facts">
+<span><b>Where</b> Jasper National Park, Alberta</span>
+<span><b>Country</b> Canada</span>
+</span>
+<span class="flip-hint">tap to flip back ↺</span>
+</span>
+</button>
+<button class="enlarge-btn" type="button" aria-label="View photo larger">
+<i class="bx bx-expand-alt"></i>
+</button>
+</li>
+ 
+        <!-- Moraine Lake -->
+<li class="photo-slot" data-country="canada">
+<button class="photo-card" type="button" data-photo="images/travels/travel19-MoraineLake-Canada.jpg">
+<span class="photo-face photo-front">
+<span class="photo-frame"><i class="bx bx-image-alt"></i></span>
+<span class="photo-caption">Moraine Lake</span>
+<span class="photo-meta">Banff National Park, Alberta, Canada</span>
+</span>
+<span class="photo-face photo-back">
+<span class="back-label">About this place</span>
+<span class="back-title">Moraine Lake</span>
+<span class="back-text">A glacier-fed lake surrounded by the Valley of the Ten Peaks.</span>
+<span class="back-facts">
+<span><b>Where</b> Banff National Park, Alberta</span>
+<span><b>Country</b> Canada</span>
+</span>
+<span class="flip-hint">tap to flip back ↺</span>
+</span>
+</button>
+<button class="enlarge-btn" type="button" aria-label="View photo larger">
+<i class="bx bx-expand-alt"></i>
+</button>
+</li>
+ 
+        <!-- Lake Louise -->
+<li class="photo-slot" data-country="canada">
+<button class="photo-card" type="button" data-photo="images/travels/travel20-LakeLouise-Canada.jpg">
+<span class="photo-face photo-front">
+<span class="photo-frame"><i class="bx bx-image-alt"></i></span>
+<span class="photo-caption">Lake Louise</span>
+<span class="photo-meta">Banff National Park, Alberta, Canada</span>
+</span>
+<span class="photo-face photo-back">
+<span class="back-label">About this place</span>
+<span class="back-title">Lake Louise</span>
+<span class="back-text">One of Canada's most famous lakes, known for its turquoise water.</span>
+<span class="back-facts">
+<span><b>Where</b> Banff National Park, Alberta</span>
+<span><b>Country</b> Canada</span>
+</span>
+<span class="flip-hint">tap to flip back ↺</span>
+</span>
+</button>
+<button class="enlarge-btn" type="button" aria-label="View photo larger">
+<i class="bx bx-expand-alt"></i>
+</button>
+</li>
+ 
+        <!-- Peyto Lake -->
+<li class="photo-slot" data-country="canada">
+<button class="photo-card" type="button" data-photo="images/travels/travel21-PeytoLake-Canada.jpg">
+<span class="photo-face photo-front">
+<span class="photo-frame"><i class="bx bx-image-alt"></i></span>
+<span class="photo-caption">Peyto Lake</span>
+<span class="photo-meta">Banff National Park, Alberta, Canada</span>
+</span>
+<span class="photo-face photo-back">
+<span class="back-label">About this place</span>
+<span class="back-title">Peyto Lake</span>
+<span class="back-text">A bright blue lake shaped like a wolf's head, seen from a lookout above.</span>
+<span class="back-facts">
+<span><b>Where</b> Banff National Park, Alberta</span>
+<span><b>Country</b> Canada</span>
+</span>
+<span class="flip-hint">tap to flip back ↺</span>
+</span>
+</button>
+<button class="enlarge-btn" type="button" aria-label="View photo larger">
+<i class="bx bx-expand-alt"></i>
+</button>
+</li>
+ 
+        <!-- Samar -->
+<li class="photo-slot" data-country="philippines">
+<button class="photo-card" type="button" data-photo="images/travels/travel22-Samar-Philippines.jpg">
+<span class="photo-face photo-front">
+<span class="photo-frame"><i class="bx bx-image-alt"></i></span>
+<span class="photo-caption">Samar</span>
+<span class="photo-meta">Eastern Visayas, Philippines</span>
+</span>
+<span class="photo-face photo-back">
+<span class="back-label">About this place</span>
+<span class="back-title">Samar</span>
+<span class="back-text">An island known for its caves, rock formations and clear blue water.</span>
+<span class="back-facts">
+<span><b>Where</b> Eastern Visayas</span>
+<span><b>Country</b> Philippines</span>
+</span>
+<span class="flip-hint">tap to flip back ↺</span>
+</span>
+</button>
+<button class="enlarge-btn" type="button" aria-label="View photo larger">
+<i class="bx bx-expand-alt"></i>
+</button>
+</li>
+</ul>
+</section>
+ 
+    <!-- Travel wishlist (a table) -->
+<section class="card-section">
+<h2>Places I Want to Visit Next</h2>
+<table>
+<thead>
+<tr>
+<th>Place</th>
+<th>Country</th>
+<th>Why I want to go</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Place</td>
+<td>Country</td>
+<td>Reason</td>
+</tr>
+<tr>
+<td>Place</td>
+<td>Country</td>
+<td>Reason</td>
+</tr>
+<tr>
+<td>Place</td>
+<td>Country</td>
+<td>Reason</td>
+</tr>
+</tbody>
+</table>
+</section>
 </main>
-
-<footer>
-  <!-- contact info and social links -->
+ 
+  <!-- Big photo viewer (hidden until a photo is enlarged) -->
+<div class="lightbox" id="lightbox">
+<button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close">
+<i class="bx bx-x"></i>
+</button>
+<img id="lightbox-img" src="" alt="">
+<p id="lightbox-caption"></p>
+</div>
+ 
+  <footer>
+<p>© 2026 Missy Nacario · All photos are my own.</p>
 </footer>
-<script src="script.js"></script>
+ 
+  <script src="travel.js"></script>
+</body>
+</html>
