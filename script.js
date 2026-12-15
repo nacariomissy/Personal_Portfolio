@@ -1,4 +1,4 @@
-/ =====================================================
+//=====================================================
 // script.js: shared code, loaded on every page
 //   1. Skill bars fill up when you scroll to them (Resume page)
 //   2. Typing effect in the title (Home page)
