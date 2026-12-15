@@ -333,3 +333,8 @@
     width: 220px;
   }
 }
+/* Wishlist intro sentence */
+.wishlist-intro {
+  margin: 0 0 1.2rem;
+  color: var(--muted);
+}
