@@ -1,7 +1,9 @@
-//=====================================================
+// =====================================================
 // script.js: shared code, loaded on every page
 //   1. Skill bars fill up when you scroll to them (Resume page)
+//   1b. Jobs slide in and language dots fill up (Resume page)
 //   2. Typing effect in the title (Home page)
+//   3. Notebook menu and Previous/Next (JS Cheat Sheet page)
 //
 // Each part first checks that its elements are on the page,
 // so it doesn't cause errors on the other pages.
@@ -31,6 +33,58 @@ if (bars.length > 0) {
   for (const bar of bars) {
     barWatcher.observe(bar);
   }
+}
+ 
+ 
+// ---------- 1b. Jobs and language dots (Resume page) ----------
+ 
+// A small helper: run "whatToDo" once, when "element" scrolls into view.
+// It uses the same IntersectionObserver idea as the skill bars above.
+function whenVisible(element, whatToDo) {
+  const watcher = new IntersectionObserver(function (entries) {
+    if (entries[0].isIntersecting) {
+      whatToDo();
+      watcher.disconnect();   // only once
+    }
+  }, { threshold: 0.3 });   // 0.3 = when 30% of it is visible
+ 
+  watcher.observe(element);
+}
+ 
+// Jobs slide in one by one
+const timeline = document.querySelector(".timeline");
+ 
+if (timeline) {
+  whenVisible(timeline, function () {
+    const jobs = timeline.querySelectorAll(".job");
+ 
+    for (let i = 0; i < jobs.length; i++) {
+      // Wait a bit longer for each job: 0ms, 300ms, 600ms...
+      setTimeout(function () {
+        jobs[i].classList.add("show");
+      }, i * 300);
+    }
+  });
+}
+ 
+// Language dots fill one by one
+const langList = document.querySelector(".lang-list");
+ 
+if (langList) {
+  whenVisible(langList, function () {
+    const languages = langList.querySelectorAll("li");
+ 
+    for (const language of languages) {
+      // Only the dots marked "on" in the HTML get filled
+      const filledDots = language.querySelectorAll(".dot.on");
+ 
+      for (let i = 0; i < filledDots.length; i++) {
+        setTimeout(function () {
+          filledDots[i].classList.add("lit");
+        }, i * 200);
+      }
+    }
+  });
 }
  
  
@@ -72,6 +126,8 @@ if (typingText) {
  
   typeLoop();
 }
+ 
+ 
 // ---------- 3. Notebook (JS Cheat Sheet page) ----------
  
 const menuLinks = document.querySelectorAll(".nb-link");
@@ -116,4 +172,4 @@ if (notebookPages.length > 0) {
   });
  
   showTopic(0);   // start on the first topic
-}  
+}
