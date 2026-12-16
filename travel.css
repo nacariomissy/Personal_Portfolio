@@ -108,9 +108,12 @@
   padding: 1.5rem 0.5rem 1rem;
   list-style: none;
   overflow-x: auto;              /* scroll sideways */
-  scroll-snap-type: x mandatory; /* cards click into place */
+  overflow-y: hidden;            /* never scroll up and down (stops the jumping on phones) */
+  scroll-snap-type: x proximity; /* cards gently settle into place */
   scroll-behavior: smooth;
+
 }
+ 
  
 .photo-slot {
   flex: 0 0 auto;                /* don't squash the cards */
@@ -136,8 +139,12 @@
   transition: transform 0.6s ease, translate 0.2s ease;
 }
  
+/* Lift on hover, only on computers with a mouse
+   (on phones a tap counts as "hover" and the card gets stuck lifted) */
+@media (hover: hover) {
 .photo-card:hover {
-  translate: 0 -6px;
+translate: 0 -6px;
+  }
 }
  
 /* JavaScript adds "flipped" when the card is clicked */
